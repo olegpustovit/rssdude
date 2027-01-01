@@ -5,12 +5,17 @@ Local-first RSS feed reader and content curation CLI built in Rust.
 ## Build
 
 ```bash
-LIBRARY_PATH="/opt/homebrew/opt/libiconv/lib" cargo build --release
+cargo test --locked
+cargo build --locked --release
 ```
 
-Requires: `brew install libiconv` (keg-only, needed for native_model linker).
+Run both locally before pushing. If macOS can't link libiconv, run
+`brew install libiconv` and export `LIBRARY_PATH=/opt/homebrew/opt/libiconv/lib`.
 
 Binary: `target/release/rssdude`
+
+For an explicitly requested release, follow [the Apple Silicon runbook](homebrew/README.md#release-workflow).
+Tags no longer publish binaries. GitHub Actions still deploys the book.
 
 ## Code Philosophy
 
